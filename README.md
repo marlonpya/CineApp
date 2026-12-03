@@ -1,8 +1,15 @@
-# Cine App: solución de referencia de la T2 (Simulacro)
+# Cine App: simulacro resuelto de la T2
 
-Solución del docente para la versión **Cine App** del examen **T2** de *Desarrollo de Aplicaciones Móviles II* (CIBERTEC). Las cuatro versiones (Recetas, Biblioteca, Gym y el simulacro Cine) tienen la misma estructura y rúbrica; solo cambia el tema. Evalúa las clases 5 a 8: MVVM, SwiftData, async/await y cuadrículas.
+[![Compilar](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml/badge.svg?branch=t2)](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml?query=branch%3At2)
 
-> **Simulacro público.** Los alumnos reciben el proyecto base. La guía de sustentación está en [SUSTENTACION.md](SUSTENTACION.md).
+Simulacro resuelto de la **T2** de *Desarrollo de Aplicaciones Móviles II* (CIBERTEC). Tiene la misma estructura, pantallas y rúbrica que el examen. Evalúa las clases 5 a 8: MVVM, SwiftData, async/await y cuadrículas.
+
+| Rama | Contenido |
+|---|---|
+| [`t2-init`](https://github.com/marlonpya/CineApp-T2/tree/t2-init) (por defecto) | Proyecto base: el punto de partida, igual al del examen |
+| **`t2`** (esta) | Solución resuelta |
+
+> **Simulacro público.** Úsalo como guía: en el examen puedes consultarlo. Intenta cada pregunta antes de mirar la solución. La guía de sustentación está en [SUSTENTACION.md](SUSTENTACION.md).
 
 ## Restricciones
 - **SwiftUI** con **Swift**, destino mínimo **iOS 17**, sin librerías externas, sin internet.
