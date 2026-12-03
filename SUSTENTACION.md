@@ -1,31 +1,36 @@
-# Guía de sustentación
+# Guía de sustentación: Cine App (T2)
 
-## Estado de cada vista
+Cada integrante sustenta **una pregunta sorteada** (P01 a P05): explica su código y responde una variación.
 
-| Vista | Propiedad | Tipo | Por qué |
-|---|---|---|---|
-| `ContentView` | `mostrarCartelera` | `@State` | Decide qué pantalla se ve. Al pasar a `true` se reemplaza la Bienvenida por la Cartelera, sin navegar, así la Bienvenida no queda en la pila. |
-| `BienvenidaView` | `mostrarCartelera` | `@Binding` | No es dueña del valor; lo recibe de `ContentView` para cambiarlo al presionar «Ingresar». |
-| `CarteleraView` | `peliculas` | `@State` | La Cartelera es la dueña de la lista: la crea y la modifica (favoritos). |
-| `RegistroView` | `peliculas` | `@Binding` | No es dueña de la lista; recibe un enlace a la de la Cartelera para agregarle una película. Al volver, la Cartelera ya ve el cambio. |
-| `RegistroView` | `titulo`, `duracion` | `@State` | Texto temporal del formulario; solo le interesa a esta vista. `duracion` es `String` porque el `TextField` trabaja con texto. |
-| `RegistroView` | `mensajeError` | `@State` | Texto del error de validación. Vacío significa "sin error"; si tiene texto, se muestra en rojo debajo de los campos. |
-| `RegistroView` | `dismiss` | `@Environment(\.dismiss)` | Acción del sistema para volver a la pantalla anterior; no es un objeto propio. |
-| `FilaPelicula` | `pelicula` | `let` | Solo muestra datos, no los modifica. |
+## P01 · Cuadrícula y tarjeta
+1. **¿Por qué el `LazyVGrid` está dentro de un `ScrollView`?** Porque `LazyVGrid` no tiene scroll propio (a diferencia de `List`); sin el `ScrollView` se corta en la pantalla.
+2. **¿Qué hace `GridItem(.adaptive(minimum: 150))`?** Pone tantas columnas de al menos 150 pt como quepan: 2 en un iPhone vertical, más en horizontal o en iPad.
+3. **¿Qué ventaja tiene «Lazy»?** Crea cada tarjeta solo cuando está por aparecer en pantalla.
+4. **Variación:** cambia a 3 columnas fijas. *Esperado:* `[GridItem(.fixed(110)), GridItem(.fixed(110)), GridItem(.fixed(110))]`.
 
-## Preguntas para la sustentación oral
+## P02 · ViewModel y filtro
+1. **¿Por qué la lógica está en `MoviesViewModel` y no en la vista?** La vista solo dibuja; el ViewModel guarda los datos, el filtro y la carga (MVVM).
+2. **¿Qué es `filteredMovies`?** Una propiedad calculada: si `selectedCategory` es `nil` devuelve todo; si no, filtra por categoría. Se recalcula sola.
+3. **¿Por qué el `tag` del Picker usa `Optional(category)`?** Porque la selección es `Category?`; cada `tag` debe ser del mismo tipo. «Todas» es `Category?.none`.
+4. **Variación:** muestra cuántos elementos hay en el filtro actual. *Esperado:* `viewModel.filteredMovies.count` en un `Text`.
 
-1. **¿Por qué la lista usa `@State` en la Cartelera y `@Binding` en el Registro?**
-   Porque la Cartelera es la dueña de los datos. El Registro solo necesita modificarlos, así que recibe un enlace (`$peliculas`) a la misma lista en vez de una copia.
+## P03 · Carga asíncrona
+1. **¿Por qué la app no se congela durante los 2 segundos?** Porque `fetchMovies` es `async`: con `await` la tarea espera sin bloquear el hilo principal.
+2. **¿Por qué el ViewModel lleva `@MainActor`?** Porque `state` y la lista cambian la pantalla, y la UI solo se actualiza en el hilo principal.
+3. **¿Qué ventaja tiene `.task` frente a `onAppear` con un `Task`?** `.task` cancela la carga sola si la vista desaparece.
+4. **¿Por qué Reintentar usa `Task { }`?** Porque la acción de un botón no es `async`.
+5. **Variación:** que la carga tarde 3 segundos. *Esperado:* explicar que el tiempo está en el servicio (`Task.sleep`), no en la vista.
 
-2. **¿Por qué no se puede volver a la Bienvenida desde la Cartelera?**
-   Porque no se navega hacia la Cartelera: el botón «Ingresar» cambia `mostrarCartelera` a `true` y el `if/else` de `ContentView` muestra otra vista en su lugar. La Bienvenida nunca entra en la pila del `NavigationStack`.
+## P04 · SwiftData
+1. **¿Por qué `ScreeningLog` es una clase con `@Model` y `Movie` un struct?** `@Model` solo funciona con clases: SwiftData sigue cada objeto por su identidad y observa sus cambios. `Movie` solo transporta datos.
+2. **¿Qué hace `.modelContainer(for: ScreeningLog.self)`?** Crea la base de datos y deja el `modelContext` disponible para todas las vistas.
+3. **¿Cómo se actualiza la lista sin recargarla?** `@Query` vuelve a dibujar la vista cada vez que se inserta o elimina un registro.
+4. **¿Dónde se guarda y dónde se borra?** `context.insert` en el formulario y `context.delete` en el swipe. SwiftData guarda solo (autosave).
+5. **Variación:** ordenar por nombre en vez de por fecha. *Esperado:* `@Query(sort: \ScreeningLog.movieName)`.
 
-3. **¿Por qué el swipe busca la película por `id` y no por la posición de la fila?**
-   Porque la posición puede cambiar si se agregan, quitan u ordenan películas. El `id` (UUID) identifica siempre a la misma película.
-
-4. **¿Cómo aparece y desaparece el mensaje de error?**
-   `mensajeError` es un `@State`. Al presionar «Guardar», `validar()` devuelve el mensaje de la primera regla que falla y se guarda ahí; como cambió un `@State`, SwiftUI vuelve a dibujar la vista y el `if !mensajeError.isEmpty` muestra el `Text` en rojo.
-
-5. **¿Cómo regresa el Registro a la Cartelera después de guardar?**
-   Llama a `dismiss()`, que obtiene de `@Environment(\.dismiss)`. Esto quita el Registro de la pila del `NavigationStack` y vuelve a la Cartelera, que ya muestra la nueva película gracias al `@Binding`.
+## P05 · Navegación y formulario
+1. **¿Cómo llega el detalle a saber qué mostrar?** `NavigationLink(value:)` envía el elemento y `navigationDestination(for: Movie.self)` crea el detalle.
+2. **¿Por qué la tarjeta no se ve azul?** Por `.buttonStyle(.plain)` en el `NavigationLink`.
+3. **¿Cómo se impide una fecha futura?** `DatePicker(..., in: ...Date.now, ...)`; además `validate()` lo revisa.
+4. **¿Qué pasa al guardar con datos válidos?** Se inserta el registro y `dismiss()` regresa al detalle.
+5. **Variación:** que la nota no supere 80 caracteres. *Esperado:* cambiar la regla en `validate()`.

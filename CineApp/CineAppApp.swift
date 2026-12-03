@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct CineAppApp: App {
@@ -6,5 +7,7 @@ struct CineAppApp: App {
         WindowGroup {
             ContentView()
         }
+        // P04: crea la base de datos de SwiftData para ScreeningLog
+        .modelContainer(for: ScreeningLog.self)
     }
 }
