@@ -1,16 +1,13 @@
 import SwiftUI
 
+// Punto de partida de la T2.
+// Ya tienes listos: Models/Movie.swift, Data/SampleMovies.swift
+// y Services/MovieService.swift. Lee el enunciado y empieza por aquí.
 struct ContentView: View {
-    // Se reemplaza la Bienvenida por la Cartelera en lugar de navegar,
-    // así la Bienvenida no queda en la pila y no se puede regresar a ella.
-    @State private var mostrarCartelera = false
-
     var body: some View {
-        if mostrarCartelera {
-            CarteleraView()
-        } else {
-            BienvenidaView(mostrarCartelera: $mostrarCartelera)
-        }
+        ContentUnavailableView("Cine App",
+                               systemImage: "film",
+                               description: Text("Proyecto base de la T2. Reemplaza esta vista según el enunciado."))
     }
 }
 
